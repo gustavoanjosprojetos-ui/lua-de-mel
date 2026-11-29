@@ -32,7 +32,7 @@
   },
   "serpapi": {
     "month": "2026-11",
-    "used": 90,
+    "used": 91,
     "cursor": 10
   },
   "google_best": {
@@ -66,11 +66,11 @@
     "2027-09": {
       "first": "CUR",
       "last": "AUA",
-      "depart": "2027-09-08",
-      "back": "2027-09-19",
-      "price": 3190,
-      "checked": "2026-11-28",
-      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA5LTA4agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMTlqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+      "depart": "2027-09-13",
+      "back": "2027-09-24",
+      "price": 3080,
+      "checked": "2026-11-29",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA5LTEzagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMjRqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
     },
     "2027-03": {
       "first": "AUA",
