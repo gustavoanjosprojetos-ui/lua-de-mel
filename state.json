@@ -32,12 +32,13 @@
     "google|2027-10-10|2027-10-21|CUR|AUA": 3288,
     "google|2026-12-10|2026-12-21|AUA|CUR": 2557,
     "google|2027-02-10|2027-02-21|AUA|CUR": 3312,
-    "google|2027-03-10|2027-03-21|CUR|AUA": 3094
+    "google|2027-03-10|2027-03-21|CUR|AUA": 3094,
+    "google|2027-04-10|2027-04-21|AUA|CUR": 3114
   },
   "serpapi": {
     "month": "2026-12",
-    "used": 9,
-    "cursor": 4
+    "used": 10,
+    "cursor": 5
   },
   "google_best": {
     "2026-12": {
@@ -86,13 +87,13 @@
       "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTAzLTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDMtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
     },
     "2027-04": {
-      "first": "CUR",
-      "last": "AUA",
+      "first": "AUA",
+      "last": "CUR",
       "depart": "2027-04-10",
       "back": "2027-04-21",
-      "price": 3190,
-      "checked": "2026-11-26",
-      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA0LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDQtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+      "price": 3114,
+      "checked": "2026-12-03",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA0LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDQtMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
     },
     "2027-05": {
       "first": "AUA",
