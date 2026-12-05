@@ -39,7 +39,7 @@
   },
   "serpapi": {
     "month": "2026-12",
-    "used": 14,
+    "used": 15,
     "cursor": 7
   },
   "google_best": {
@@ -75,8 +75,8 @@
       "last": "AUA",
       "depart": "2027-09-18",
       "back": "2027-09-29",
-      "price": 3080,
-      "checked": "2026-11-30",
+      "price": 3325,
+      "checked": "2026-12-05",
       "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA5LTE4agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMjlqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
     },
     "2027-03": {
