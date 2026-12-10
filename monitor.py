@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-STATE_FILE = ROOT / "state.json"
+STATE_FILE = Path(os.environ.get("STATE_FILE", ROOT / "state.json"))
 DRY_RUN = "--dry-run" in sys.argv
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
