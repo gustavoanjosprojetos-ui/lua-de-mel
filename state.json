@@ -1,0 +1,160 @@
+{
+  "seen_posts": [
+    "https://passageirodeprimeira.com/?p=584981",
+    "https://www.melhoresdestinos.com.br/?post_type=promocao&p=650359",
+    "https://passageirodeprimeira.com/?p=586428"
+  ],
+  "alerted": {
+    "aviasales|2027-01": 3351,
+    "aviasales|2027-10": 2860,
+    "google|2027-01-11|2027-01-22|AUA|AUA": 3713,
+    "google|2026-12-10|2026-12-21|CUR|AUA": 2673,
+    "google|2027-02-10|2027-02-21|CUR|AUA": 2937,
+    "google|2027-09-08|2027-09-19|CUR|AUA": 3122,
+    "google|2027-03-10|2027-03-21|AUA|CUR": 2971,
+    "google|2027-09-13|2027-09-24|AUA|CUR": 3158,
+    "google|2027-04-10|2027-04-21|CUR|AUA": 3190,
+    "google|2027-09-13|2027-09-24|CUR|AUA": 3122,
+    "google|2027-05-10|2027-05-21|AUA|CUR": 2727,
+    "google|2027-09-18|2027-09-29|AUA|CUR": 3186,
+    "google|2027-06-10|2027-06-21|CUR|AUA": 2706,
+    "google|2027-09-18|2027-09-29|CUR|AUA": 3137,
+    "google|2027-07-10|2027-07-21|AUA|CUR": 3377,
+    "google|2027-09-23|2027-10-04|AUA|CUR": 3186,
+    "google|2027-08-10|2027-08-21|CUR|AUA": 3288,
+    "google|2027-09-23|2027-10-04|CUR|AUA": 3139,
+    "google|2027-09-03|2027-09-14|AUA|CUR": 3186,
+    "google|2027-09-03|2027-09-14|CUR|AUA": 3190,
+    "google|2026-11-25|2026-12-06|AUA|CUR": 3186,
+    "google|2027-09-08|2027-09-19|AUA|CUR": 3224,
+    "google|2026-11-26|2026-12-07|AUA|CUR": 3200,
+    "google|2026-11-30|2026-12-11|AUA|CUR": 3748,
+    "google|2027-10-10|2027-10-21|CUR|AUA": 3288,
+    "google|2026-12-10|2026-12-21|AUA|CUR": 2557,
+    "google|2027-02-10|2027-02-21|AUA|CUR": 3312,
+    "google|2027-03-10|2027-03-21|CUR|AUA": 3094,
+    "google|2027-04-10|2027-04-21|AUA|CUR": 3114,
+    "google|2027-05-10|2027-05-21|CUR|AUA": 2833,
+    "google|2027-06-10|2027-06-21|AUA|CUR": 3533,
+    "google|2027-07-10|2027-07-21|CUR|AUA": 3513,
+    "google|2027-08-10|2027-08-21|AUA|CUR": 3396,
+    "google|2027-10-10|2027-10-21|AUA|CUR": 3396,
+    "google|2026-12-16|2026-12-27|AUA|CUR": 3170
+  },
+  "serpapi": {
+    "month": "2026-12",
+    "used": 31,
+    "cursor": 3
+  },
+  "google_best": {
+    "2026-12": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2026-12-16",
+      "back": "2026-12-27",
+      "price": 3170,
+      "checked": "2026-12-09",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI2LTEyLTE2agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjYtMTItMjdqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-01": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-01-10",
+      "back": "2027-01-21",
+      "price": 4221,
+      "checked": "2026-12-09",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTAxLTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDEtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-02": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2027-02-10",
+      "back": "2027-02-21",
+      "price": 3226,
+      "checked": "2026-12-10",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTAyLTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDItMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-09": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-09-18",
+      "back": "2027-09-29",
+      "price": 3325,
+      "checked": "2026-12-05",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA5LTE4agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMjlqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-03": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-03-10",
+      "back": "2027-03-21",
+      "price": 3094,
+      "checked": "2026-12-03",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTAzLTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDMtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-04": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2027-04-10",
+      "back": "2027-04-21",
+      "price": 3114,
+      "checked": "2026-12-03",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA0LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDQtMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-05": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2027-05-10",
+      "back": "2027-05-21",
+      "price": 2727,
+      "checked": "2026-11-27",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA1LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDUtMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-06": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2027-06-10",
+      "back": "2027-06-21",
+      "price": 3533,
+      "checked": "2026-12-05",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA2LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDYtMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-07": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-07-10",
+      "back": "2027-07-21",
+      "price": 3513,
+      "checked": "2026-12-05",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA3LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDctMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-08": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-08-10",
+      "back": "2027-08-21",
+      "price": 3288,
+      "checked": "2026-11-29",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA4LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDgtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2026-11": {
+      "first": "AUA",
+      "last": "CUR",
+      "depart": "2026-11-25",
+      "back": "2026-12-06",
+      "price": 3186,
+      "checked": "2026-11-18",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI2LTExLTI1agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjYtMTItMDZqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    },
+    "2027-10": {
+      "first": "CUR",
+      "last": "AUA",
+      "depart": "2027-10-10",
+      "back": "2027-10-21",
+      "price": 3288,
+      "checked": "2026-11-30",
+      "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTEwLTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMTAtMjFqBwgBEgNBVUFyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
+    }
+  },
+  "last_summary": "2026-W49"
+}
