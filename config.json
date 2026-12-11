@@ -1,24 +1,21 @@
 {
   "quiet_hours": { "start": 0, "end": 7 },
   "weekly_summary": { "weekday": "domingo", "hour": 9 },
-  "keywords":["aruba", "curacao"],
+  "keywords": ["curacao"],
   "feeds": [
     "https://www.melhoresdestinos.com.br/feed",
     "https://passageirodeprimeira.com/feed/",
     "https://www.mestredasmilhas.com/feed",
     "https://www.viajenaviagem.com/feed/"
   ],
-  "flights": {
+  "trip": {
     "origin": "SAO",
     "google_origins": "GRU,CGH,VCP",
-    "islands": ["AUA", "CUR"],
-    "require_both_islands": true,
-    "highlight_months": [9],
-    "months_ahead": 12,
-    "min_days": 7,
-    "max_days": 15,
-    "max_price_couple_brl": 8000,
+    "destination": "CUR",
+    "depart": "2027-08-29",
+    "return": "2027-09-06",
     "travelers": 2,
+    "max_price_couple_brl": 8000,
     "market": "br",
     "serpapi_monthly_budget": 95
   }

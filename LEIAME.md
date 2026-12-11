@@ -1,26 +1,23 @@
-# Monitor de promoções — Lua de mel em Aruba e Curaçao 🌴
+# Monitor de passagens — Lua de mel em Curaçao 🌴
 
-O monitor roda **de hora em hora** (00h17, 01h17 … 23h17), inclusive de madrugada. Os avisos que chegam entre 00h e 07h vêm **sem som**, para não acordar ninguém. Esse horário de silêncio pode ser ajustado em `quiet_hours`, no `config.json`.
+Viagem monitorada (definida em `trip`, no `config.json`):
+- **Ida:** São Paulo (GRU, CGH ou VCP) → Curaçao, em **29/08/2027**
+- **Volta:** Curaçao → São Paulo, em **06/09/2027** (8 dias)
 
-Quando uma execução não encontra nada novo, o bot manda uma mensagem **sem som** avisando que rodou, com os **3 melhores preços do momento** (um por mês, para mostrar datas diferentes). Para desligar esse aviso, coloque `"report_empty_runs": false` no `config.json`.
+O monitor roda **de hora em hora** (00h17, 01h17 … 23h17), inclusive de madrugada. Os avisos entre 00h e 07h vêm **sem som**. Esse horário pode ser ajustado em `quiet_hours`, no `config.json`.
 
 Em cada execução, ele faz três coisas:
 
-1. **Sites de promoção:** lê o Melhores Destinos, o Passageiro de Primeira, o Mestre das Milhas e o Viaje na Viagem. Quando sai um post sobre Aruba ou Curaçao, você recebe um aviso.
-2. **Aviasales (o ano todo):** procura os preços de cada dia dos próximos 12 meses saindo de São Paulo (GRU, CGH ou VCP), em viagens de 7 a 15 dias. Ele monta estas combinações:
-   - SP → Aruba … Curaçao → SP
-   - SP → Curaçao … Aruba → SP
+1. **Sites de promoção:** lê o Melhores Destinos, o Passageiro de Primeira, o Mestre das Milhas e o Viaje na Viagem. Quando sai um post sobre Curaçao, você recebe um aviso.
+2. **Aviasales:** procura o preço para essas datas exatas, tanto em passagem de ida e volta quanto em dois trechos separados, e fica com o mais barato. Se ficar **até R$ 8.000 para o casal** (R$ 4.000 por pessoa), chega um aviso. O mesmo preço só gera outro aviso se cair pelo menos 3%.
+3. **Google Flights (confirmação ao vivo):** confere as mesmas datas no Google Flights, dentro da cota da SerpApi. Se o preço confirmar abaixo do teto, chega um aviso ✅ com o link.
 
-   Viagens de ida e volta para uma ilha só ficam de fora. Para incluí-las, mude `require_both_islands` para `false` no `config.json`.
+Também chegam:
+- **📉 Novo menor preço:** quando o menor preço já visto cai pelo menos 3%, mesmo acima do teto (sem som).
+- **🔎 Execução sem novidade:** quando nada novo aparece, o bot manda uma mensagem sem som com o preço atual de cada fonte. Para desligar, coloque `"report_empty_runs": false` no `config.json`.
+- **📊 Resumo semanal:** todo domingo, a partir das 09h, com os preços atuais e o menor já visto.
 
-   **Voo entre as ilhas:** cada viagem mostra também o trecho Aruba ↔ Curaçao. Se o Aviasales tiver preço para algum dia da estadia, aparece o mais barato e o total do casal com ele. Se não tiver, aparece um link de busca no Google Flights. O teto de preço vale só para as passagens de SP; o voo entre ilhas é informativo.
-
-   **Setembro em destaque:** viagens com ida em setembro chegam com ⭐ **SETEMBRO!** ⭐. Além disso, **toda mensagem** do bot termina com a **melhor oferta de setembro**, mesmo acima do teto (exceto quando a própria mensagem já é sobre ela). Metade das buscas no Google Flights vai para setembro, testando datas e sentidos diferentes, para esse preço estar sempre atualizado. Para destacar outros meses, ajuste `highlight_months` no `config.json` (ex.: `[9, 10]`).
-
-   Quando a viagem mais barata de um mês fica **até R$ 8.000 para o casal** (R$ 4.000 por pessoa), chega um aviso. O mesmo mês só gera outro aviso se o preço cair pelo menos 3%.
-3. **Google Flights (confirmação ao vivo):** a cada execução, confere no Google Flights as melhores datas de um mês, em rodízio. Se o preço confirmar abaixo do teto, chega um aviso ✅ com o link.
-
-Para mudar o teto, os dias de viagem, os meses ou os sites, edite o `config.json`.
+Para mudar o teto, as datas ou os sites, edite o `config.json`. Depois da data de ida, o monitor só continua lendo os sites de promoção.
 
 ---
 
@@ -74,7 +71,7 @@ Se quiserem, dá para complementar com os **alertas de preço próprios** desses
 - **Decolar:** tem alerta de preço no app.
 
 ## Bom saber
-- **O teto é para o casal:** R$ 8.000 no total, ida e volta, ou seja, R$ 4.000 por pessoa. Os avisos mostram o total do casal e o valor por pessoa. Para mudar, ajuste `max_price_couple_brl` no `config.json`.
-- **Resumo semanal:** todo domingo, a partir das 09h, chega uma mensagem com o menor preço de cada mês, mesmo os que estão acima do teto. Os meses dentro do teto aparecem com ✅. Use esse resumo para calibrar o teto. Para mudar o dia ou a hora, ajuste `weekly_summary` no `config.json`.
-- **O voo entre Aruba e Curaçao não está incluído.** É um trecho curto, de uns 30 minutos, que costuma ser comprado à parte (Divi Divi Air, EZ Air, Winair).
-- **Os preços do Aviasales vêm de buscas recentes de outros usuários** (até 48h). Por isso, o valor pode ter mudado quando vocês clicarem. Os avisos ✅ do Google Flights são conferidos na hora.
+- **O teto é para o casal:** R$ 8.000 no total, ida e volta, ou seja, R$ 4.000 por pessoa. Para mudar, ajuste `max_price_couple_brl` no `config.json`.
+- **Os preços do Aviasales vêm de buscas recentes de outros usuários** (até 48h) e podem não existir para datas distantes. Por isso, o valor pode ter mudado quando vocês clicarem. Os avisos ✅ do Google Flights são conferidos na hora.
+- **Cota da SerpApi:** o monitor usa até 95 buscas por mês, distribuídas ao longo dos dias. Ajuste `serpapi_monthly_budget` se o seu plano for diferente.
+- **Onde fica o estado:** o `state.json` fica na branch `state`, para não poluir o histórico da `main`.
