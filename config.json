@@ -6,7 +6,10 @@
     "https://www.melhoresdestinos.com.br/feed",
     "https://passageirodeprimeira.com/feed/",
     "https://www.mestredasmilhas.com/feed",
-    "https://www.viajenaviagem.com/feed/"
+    "https://www.viajenaviagem.com/feed/",
+    "https://pontospravoar.com/feed/",
+    "https://www.melhorescartoes.com.br/feed",
+    "https://milhasparaviajar.com.br/feed/"
   ],
   "trip": {
     "origin": "SAO",
@@ -15,7 +18,7 @@
     "depart": "2027-08-29",
     "return": "2027-09-06",
     "travelers": 2,
-    "max_price_couple_brl": 8000,
+    "max_price_couple_brl": 6000,
     "market": "br",
     "serpapi_monthly_budget": 95
   }

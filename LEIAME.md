@@ -8,8 +8,8 @@ O monitor roda **de hora em hora** (00h17, 01h17 … 23h17), inclusive de madrug
 
 Em cada execução, ele faz três coisas:
 
-1. **Sites de promoção:** lê o Melhores Destinos, o Passageiro de Primeira, o Mestre das Milhas e o Viaje na Viagem. Quando sai um post sobre Curaçao, você recebe um aviso.
-2. **Aviasales:** procura o preço para essas datas exatas, tanto em passagem de ida e volta quanto em dois trechos separados, e fica com o mais barato. Se ficar **até R$ 8.000 para o casal** (R$ 4.000 por pessoa), chega um aviso. O mesmo preço só gera outro aviso se cair pelo menos 3%.
+1. **Sites de promoção:** lê o Melhores Destinos, o Passageiro de Primeira, o Mestre das Milhas, o Viaje na Viagem, o Pontos pra Voar, o Melhores Cartões e o Milhas para Viajar. Quando sai um post sobre Curaçao, você recebe um aviso.
+2. **Aviasales:** procura o preço para essas datas exatas, tanto em passagem de ida e volta quanto em dois trechos separados, e fica com o mais barato. Se ficar **até R$ 6.000 para o casal** (R$ 3.000 por pessoa), chega um aviso. O mesmo preço só gera outro aviso se cair pelo menos 3%.
 3. **Google Flights (confirmação ao vivo):** confere as mesmas datas no Google Flights, dentro da cota da SerpApi. Se o preço confirmar abaixo do teto, chega um aviso ✅ com o link.
 
 Também chegam:
@@ -71,7 +71,7 @@ Se quiserem, dá para complementar com os **alertas de preço próprios** desses
 - **Decolar:** tem alerta de preço no app.
 
 ## Bom saber
-- **O teto é para o casal:** R$ 8.000 no total, ida e volta, ou seja, R$ 4.000 por pessoa. Para mudar, ajuste `max_price_couple_brl` no `config.json`.
+- **O teto é para o casal:** R$ 6.000 no total, ida e volta, ou seja, R$ 3.000 por pessoa. Para mudar, ajuste `max_price_couple_brl` no `config.json`.
 - **Os preços do Aviasales vêm de buscas recentes de outros usuários** (até 48h) e podem não existir para datas distantes. Por isso, o valor pode ter mudado quando vocês clicarem. Os avisos ✅ do Google Flights são conferidos na hora.
 - **Cota da SerpApi:** o monitor usa até 95 buscas por mês, distribuídas ao longo dos dias. Ajuste `serpapi_monthly_budget` se o seu plano for diferente.
 - **Onde fica o estado:** o `state.json` fica na branch `state`, para não poluir o histórico da `main`.
