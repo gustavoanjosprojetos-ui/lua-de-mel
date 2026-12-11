@@ -38,6 +38,7 @@ jobs:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
       - name: Salvar o que já foi avisado
+        if: ${{ !cancelled() }}  # salva o estado mesmo se uma fonte falhou
         working-directory: estado
         run: |
           git config user.name "monitor-bot"

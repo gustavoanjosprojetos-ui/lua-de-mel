@@ -35,6 +35,35 @@ TRAVELPAYOUTS_TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN", "")
 SERPAPI_KEY = os.environ.get("SERPAPI_KEY", "")
 NAMES = {"AUA": "Aruba", "CUR": "Curaçao"}
 SENT = 0  # mensagens enviadas nesta execução
+WARNINGS = []  # falhas parciais (uma consulta ou um feed); a execução segue
+FAILURES = []  # fontes que falharam por inteiro; a execução termina com erro no fim
+TP_STATS = {"calls": 0, "failed": 0}
+
+
+def log(level, message):
+    """No GitHub Actions vira anotação (aviso ou erro) na página da execução."""
+    print(f"::{level}::{message}" if os.environ.get("GITHUB_ACTIONS") else f"{level.upper()}: {message}", file=sys.stderr)
+
+
+def warn(message):
+    """Registra uma falha parcial; a execução segue."""
+    WARNINGS.append(message)
+    log("warning", message)
+
+
+def fail(message):
+    """Registra uma falha de fonte inteira; a execução termina com erro no fim."""
+    FAILURES.append(message)
+    log("error", message)
+
+
+def run_source(name, func, default=None):
+    """Roda uma fonte isolada: se ela quebrar, as outras seguem e o erro aparece no fim."""
+    try:
+        return func()
+    except Exception as exc:
+        fail(f"{name}: {type(exc).__name__}: {exc}")
+        return default
 
 
 def http_get(url):
@@ -70,11 +99,14 @@ def send(text, silent=False):
 
 def flush(overview):
     """Envia as mensagens da execução, cada uma com a melhor oferta do mês em destaque no final."""
-    footer, label = highlight_footer(overview)
+    footer, label = run_source("rodapé de setembro", lambda: highlight_footer(overview), ("", ""))
     for text, silent in OUTBOX:
         if footer and (not label or label not in text):
             text += "\n\n" + footer
-        deliver(text, silent)
+        try:
+            deliver(text, silent)
+        except Exception as exc:
+            fail(f"Telegram: {type(exc).__name__}: {exc}")
     OUTBOX.clear()
 
 
@@ -143,11 +175,9 @@ def fetch_island_hops():
     first, second = cfg["islands"]
     for month in months_ahead(cfg["months_ahead"]):
         for frm, to in ((first, second), (second, first)):
-            try:
-                days = tp_get("/aviasales/v3/grouped_prices", origin=frm, destination=to,
-                              departure_at=month, group_by="departure_at")
-            except Exception as exc:
-                print(f"Falha Aviasales {frm}→{to} {month}: {exc}", file=sys.stderr)
+            days = tp_try(f"{frm}→{to} {month}", "/aviasales/v3/grouped_prices", origin=frm,
+                          destination=to, departure_at=month, group_by="departure_at")
+            if days is None:
                 continue
             for ticket in days.values():
                 key = (frm, day_of(ticket["departure_at"]))
@@ -182,11 +212,13 @@ def hop_text(trip):
 def check_feeds(state):
     seen = state["seen_posts"]
     patterns = [re.compile(r"\b" + re.escape(normalize(k)) + r"\b") for k in CONFIG["keywords"]]
+    failed = 0
     for feed in CONFIG["feeds"]:
         try:
             root = ET.fromstring(http_get(feed))
         except Exception as exc:
-            print(f"Falha ao ler {feed}: {exc}", file=sys.stderr)
+            failed += 1
+            warn(f"Feed {feed}: {exc}")
             continue
         for item in root.iter("item"):
             title = item.findtext("title") or ""
@@ -199,6 +231,8 @@ def check_feeds(state):
                 send(f"🌴 <b>Promoção encontrada</b>\n{html.escape(title)}\n{html.escape(url)}")
                 seen.append(guid)
     state["seen_posts"] = seen[-500:]
+    if CONFIG["feeds"] and failed == len(CONFIG["feeds"]):
+        raise RuntimeError("nenhum feed pôde ser lido")
 
 
 # ---------- Aviasales (Travelpayouts) ----------
@@ -209,6 +243,17 @@ def tp_get(path, **params):
     if not body.get("success"):
         raise RuntimeError(body.get("error"))
     return body["data"]
+
+
+def tp_try(label, path, **params):
+    """Consulta o Aviasales; em caso de falha registra o aviso e devolve None."""
+    TP_STATS["calls"] += 1
+    try:
+        return tp_get(path, **params)
+    except Exception as exc:
+        TP_STATS["failed"] += 1
+        warn(f"Aviasales {label}: {exc}")
+        return None
 
 
 def months_ahead(count):
@@ -234,24 +279,18 @@ def collect_trips():
     for month in months_ahead(cfg["months_ahead"]):
         for island in islands:
             for frm, to, store in ((origin, island, outbound), (island, origin, inbound)):
-                try:
-                    days = tp_get("/aviasales/v3/grouped_prices", origin=frm, destination=to,
-                                  departure_at=month, group_by="departure_at")
-                except Exception as exc:
-                    print(f"Falha Aviasales {frm}→{to} {month}: {exc}", file=sys.stderr)
+                days = tp_try(f"{frm}→{to} {month}", "/aviasales/v3/grouped_prices", origin=frm,
+                              destination=to, departure_at=month, group_by="departure_at")
+                if days is None:
                     continue
                 for ticket in days.values():
                     if not ticket.get("return_at"):  # só trechos de ida
                         store[(island, day_of(ticket["departure_at"]))] = ticket
             if both:
                 continue  # ida e volta para a mesma ilha não serve
-            try:
-                roundtrips = tp_get("/aviasales/v3/prices_for_dates", origin=origin, destination=island,
-                                    departure_at=month, one_way="false", sorting="price", limit=1000)
-            except Exception as exc:
-                print(f"Falha Aviasales ida e volta {island} {month}: {exc}", file=sys.stderr)
-                roundtrips = []
-            for ticket in roundtrips:
+            roundtrips = tp_try(f"ida e volta {island} {month}", "/aviasales/v3/prices_for_dates", origin=origin,
+                                destination=island, departure_at=month, one_way="false", sorting="price", limit=1000)
+            for ticket in roundtrips or []:
                 if not ticket.get("return_at"):
                     continue
                 depart, back = day_of(ticket["departure_at"]), day_of(ticket["return_at"])
@@ -291,7 +330,10 @@ def check_aviasales(state):
         return {}
     limit = per_person_limit()
     best = {}
-    for trip in collect_trips():
+    trips = collect_trips()
+    if TP_STATS["calls"] and TP_STATS["failed"] == TP_STATS["calls"]:
+        raise RuntimeError("todas as consultas ao Aviasales falharam")
+    for trip in trips:
         month = trip["depart"].strftime("%Y-%m")
         if month not in best or trip["price"] < best[month]["price"]:
             best[month] = trip
@@ -404,7 +446,7 @@ def check_google_flights(state, best_by_month):
     try:
         found, result = search_google_flights(trip)
     except Exception as exc:
-        print(f"Falha no Google Flights: {exc}", file=sys.stderr)
+        warn(f"Google Flights: {exc}")
         return
     if not found:
         print(f"Google Flights sem resultados: {trip_label(trip)}")
@@ -542,24 +584,27 @@ def main():
         show_chat_ids()
         return
     state = load_state()
-    # Salva o estado mesmo se algo falhar no meio: assim um erro não faz repetir
-    # avisos já enviados nem gastar de novo a cota da SerpApi sem registrar.
+    # Cada fonte roda isolada: se uma quebrar, as outras seguem. O estado é salvo mesmo
+    # assim, para um erro não repetir avisos já enviados nem gastar de novo a cota da SerpApi.
     overview = {}
     try:
-        check_feeds(state)
+        run_source("sites de promoção", lambda: check_feeds(state))
         if TRAVELPAYOUTS_TOKEN:
-            fetch_island_hops()
-        best_by_month = check_aviasales(state)
-        check_google_flights(state, best_by_month)
-        overview = merged_best(state, best_by_month)
-        weekly_summary(state, overview)
-        if SENT == 0 and CONFIG.get("report_empty_runs", True):
-            report_empty_run(overview)
+            run_source("voos entre ilhas", fetch_island_hops)
+        best_by_month = run_source("Aviasales", lambda: check_aviasales(state), {})
+        run_source("Google Flights", lambda: check_google_flights(state, best_by_month))
+        overview = run_source("melhores preços", lambda: merged_best(state, best_by_month), dict(best_by_month))
+        run_source("resumo semanal", lambda: weekly_summary(state, overview))
+        if SENT == 0 and CONFIG.get("report_empty_runs", True) and not FAILURES:
+            run_source("aviso de execução vazia", lambda: report_empty_run(overview))
     finally:
         try:
             flush(overview)
         finally:
             save_state(state)
+    if FAILURES:
+        print(f"{len(FAILURES)} fonte(s) com falha:\n- " + "\n- ".join(FAILURES), file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
