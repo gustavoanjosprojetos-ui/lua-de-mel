@@ -43,8 +43,8 @@
   },
   "serpapi": {
     "month": "2026-12",
-    "used": 33,
-    "cursor": 4
+    "used": 34,
+    "cursor": 5
   },
   "google_best": {
     "2026-12": {
@@ -97,8 +97,8 @@
       "last": "CUR",
       "depart": "2027-04-10",
       "back": "2027-04-21",
-      "price": 3114,
-      "checked": "2026-12-03",
+      "price": 3612,
+      "checked": "2026-12-11",
       "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA0LTEwagcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQVVBGjASCjIwMjctMDQtMjFqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQM&tfu=EgIIAQ"
     },
     "2027-05": {
