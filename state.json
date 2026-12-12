@@ -7,10 +7,18 @@
   "alerted": {},
   "serpapi": {
     "month": "2026-12",
-    "used": 34,
+    "used": 35,
     "cursor": 5
   },
   "last_summary": "2026-W49",
-  "google": null,
-  "lowest": null
+  "google": {
+    "price": 3481,
+    "checked": "2026-12-12",
+    "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA4LTI5agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMDZqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQE&tfu=EgIIAQ"
+  },
+  "lowest": {
+    "price": 3481,
+    "source": "Google Flights",
+    "date": "2026-12-12"
+  }
 }
