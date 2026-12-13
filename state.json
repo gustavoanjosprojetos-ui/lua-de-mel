@@ -2,18 +2,19 @@
   "seen_posts": [
     "https://passageirodeprimeira.com/?p=584981",
     "https://www.melhoresdestinos.com.br/?post_type=promocao&p=650359",
-    "https://passageirodeprimeira.com/?p=586428"
+    "https://passageirodeprimeira.com/?p=586428",
+    "https://passageirodeprimeira.com/?p=591011"
   ],
   "alerted": {},
   "serpapi": {
     "month": "2026-12",
-    "used": 36,
+    "used": 37,
     "cursor": 5
   },
   "last_summary": "2026-W49",
   "google": {
     "price": 3481,
-    "checked": "2026-12-12",
+    "checked": "2026-12-13",
     "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA4LTI5agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMDZqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQE&tfu=EgIIAQ"
   },
   "lowest": {
