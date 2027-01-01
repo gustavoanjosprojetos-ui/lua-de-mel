@@ -8,14 +8,14 @@
   ],
   "alerted": {},
   "serpapi": {
-    "month": "2026-12",
-    "used": 95,
+    "month": "2027-01",
+    "used": 1,
     "cursor": 5
   },
   "last_summary": "2026-W52",
   "google": {
     "price": 3534,
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "url": "https://www.google.com/travel/flights?hl=pt-BR&gl=br&curr=BRL&tfs=CBwQAhowEgoyMDI3LTA4LTI5agcIARIDR1JVagcIARIDQ0dIagcIARIDVkNQcgcIARIDQ1VSGjASCjIwMjctMDktMDZqBwgBEgNDVVJyBwgBEgNHUlVyBwgBEgNDR0hyBwgBEgNWQ1BAAUgBcAGYAQE&tfu=EgIIAQ"
   },
   "lowest": {
